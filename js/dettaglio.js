@@ -23,28 +23,36 @@ async function avvia() {
 	}
 
 	contenitore.innerHTML = `
-		<header>
-			<h2>${recensione.ospite}</h2>
-			<p>${recensione.struttura} · ${badgeCanale(recensione.canale)} · ${
-		recensione.codicePrenotazione
-	} · ${recensione.data}</p>
-		</header>
-		<td>${badgeVoto(recensione)}</td>
-		<p>${recensione.testo}</p>
-		<label for="bozza">Bozza di risposta:</label>
-		<textarea id="bozza" rows="10">${creaBozza(recensione)}</textarea>
-		<button id="copia-btn">
+	<header>
+		<h2>${escapeHtml(recensione.ospite)}</h2>
+		<p>${escapeHtml(recensione.struttura)} · ${badgeCanale(
+		recensione.canale
+	)} · ${escapeHtml(recensione.codicePrenotazione)} · ${escapeHtml(
+		recensione.data
+	)}</p>
+	</header>
+	<p>${badgeVoto(recensione)}</p>
+	<p>${escapeHtml(recensione.testo)}</p>
+
+	<label for="bozza">Bozza di risposta</label>
+	<textarea id="bozza" rows="10"></textarea>
+
+	<button id="copia-btn">
 		<i data-lucide="copy"></i>
-		Copia bozza
-		</button> ${
-			recensione.haRisposta
-				? '<p class="icona-ok"><i data-lucide="circle-check"></i> Risposta già inviata</p>'
-				: `<button id="inviata-btn" class="secondary">
-						<i data-lucide="send"></i>
-						<span>Segna come inviata</span>
-				   </button>`
-		}
-		`;
+		<span>Copia bozza</span>
+	</button>
+
+	${
+		recensione.haRisposta
+			? '<p class="icona-ok"><i data-lucide="circle-check"></i> Risposta già inviata</p>'
+			: `<button id="inviata-btn" class="secondary">
+					<i data-lucide="send"></i>
+					<span>Segna come inviata</span>
+			   </button>`
+	}
+`;
+
+	document.querySelector('#bozza').value = creaBozza(recensione);
 
 	lucide.createIcons();
 

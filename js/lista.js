@@ -1,5 +1,11 @@
 import { caricaTutte } from './dati.js';
-import { badgeCanale, badgeVoto, formattaMedia, NOMI_CANALI } from './ui.js';
+import {
+	badgeCanale,
+	badgeVoto,
+	formattaMedia,
+	NOMI_CANALI,
+	escapeHtml,
+} from './ui.js';
 import { calcolaMedia, contaInAttesa, mediaCanale } from './statistiche.js';
 
 // ===== Stato della pagina =====
@@ -14,18 +20,18 @@ function mostraRecensioni(lista) {
 	const righe = lista.map(
 		(r) => `
 		<tr>
-			<td>${r.data}</td>
+			<td>${escapeHtml(r.data)}</td>
 			<td>${badgeCanale(r.canale)}</td>
-			<td class="codice">${r.codicePrenotazione}</td>
-			<td>${r.struttura}</td>
-			<td>${r.ospite}</td>
+			<td class="codice">${escapeHtml(r.codicePrenotazione)}</td>
+			<td>${escapeHtml(r.struttura)}</td>
+			<td>${escapeHtml(r.ospite)}</td>
 			<td>${badgeVoto(r)}</td>
-			<td class="testo">${r.testo}</td>
+			<td class="testo">${escapeHtml(r.testo)}</td>
 			<td>${
 				r.haRisposta
 					? '<i data-lucide="circle-check" class="icona-ok"></i>'
 					: `<i data-lucide="clock" class="icona-attesa"></i>
-					   <a href="recensione.html?id=${r.id}">Rispondi</a>`
+					   <a href="recensione.html?id=${encodeURIComponent(r.id)}">Rispondi</a>`
 			}</td>
 		</tr>`
 	);

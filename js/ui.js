@@ -25,3 +25,11 @@ export function badgeVoto(r) {
 		r.scalaOriginale
 	}</span>`;
 }
+export function escapeHtml(testo) {
+	return String(testo)
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
+		.replaceAll("'", '&#39;');
+}
