@@ -74,8 +74,6 @@ localStorage.removeItem('risposteInviate');
 
 ## Roadmap
 
--   [ ] Caricamento in parallelo dei canali con `Promise.all`
--   [ ] Gestione degli errori di caricamento
 -   [ ] Pubblicazione con GitHub Pages
 -   [ ] Migrazione a **React + Vite**
 -   [ ] API REST vera (json-server, poi backend Node.js / Express)
