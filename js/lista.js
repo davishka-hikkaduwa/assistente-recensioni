@@ -113,8 +113,16 @@ function aggiornaTabella() {
 // ===== Avvio =====
 
 async function avvia() {
-	recensioni = await caricaTutte();
-	aggiornaTabella();
+	const boxErrore = document.querySelector('#errore');
+
+	try {
+		recensioni = await caricaTutte();
+		boxErrore.hidden = true;
+		aggiornaTabella();
+	} catch (errore) {
+		boxErrore.textContent = `Sincronizzazione non riuscita: ${errore.message}`;
+		boxErrore.hidden = false;
+	}
 }
 
 document.querySelector('#sync-btn').addEventListener('click', avvia);

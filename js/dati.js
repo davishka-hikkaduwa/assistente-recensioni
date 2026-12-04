@@ -4,6 +4,13 @@ import { leggiInviate } from './stato.js';
 
 async function caricaRecensioni(percorso) {
 	const risposta = await fetch(percorso);
+
+	if (!risposta.ok) {
+		throw new Error(
+			`Impossibile caricare ${percorso} (errore ${risposta.status})`
+		);
+	}
+
 	const dati = await risposta.json();
 	return dati;
 }

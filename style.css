@@ -117,3 +117,11 @@ td {
 	font-size: 1.8rem;
 	font-weight: 700;
 }
+
+.errore {
+	padding: 12px 16px;
+	border-radius: 8px;
+	background: var(--rosso-bg);
+	color: var(--rosso);
+	font-weight: 600;
+}
