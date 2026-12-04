@@ -74,11 +74,14 @@ Per azzerare le risposte segnate come inviate, nella console del browser:
 localStorage.removeItem('risposteInviate');
 ```
 
-## Roadmap
+## Evoluzione del progetto
 
--   [ ] Migrazione a **React + Vite**
--   [ ] API REST vera (json-server, poi backend Node.js / Express)
--   [ ] Bozze di risposta generate con l'AI, nella lingua dell'ospite
+Questa versione in JavaScript vanilla è **completa**. Il progetto continua in
+[review-assistant-pms](https://github.com/davishka-hikkaduwa/review-assistant-pms), con:
+
+-   React + TypeScript + Vite
+-   API REST con backend Node.js / Express
+-   Bozze di risposta generate con l'AI, nella lingua dell'ospite
 
 ## Note
 
