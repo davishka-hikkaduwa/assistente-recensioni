@@ -4,6 +4,8 @@ Un piccolo "review inbox" in stile PMS (Property Management System): raccoglie l
 
 Progetto personale di studio, costruito passo dopo passo in JavaScript vanilla, partendo dal lavoro quotidiano di gestione delle recensioni nel settore degli affitti brevi.
 
+**👉 Prova l'app: [davishka-hikkaduwa.github.io/assistente-recensioni](https://davishka-hikkaduwa.github.io/assistente-recensioni/)**
+
 ## Screenshot
 
 **Lista delle recensioni**, con filtri e statistiche:
