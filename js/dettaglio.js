@@ -1,5 +1,5 @@
 import { caricaTutte } from './dati.js';
-import { badgeCanale, badgeVoto } from './ui.js';
+import { badgeCanale, badgeVoto, escapeHtml } from './ui.js';
 import { creaBozza } from './bozze.js';
 import { segnaInviata } from './stato.js';
 
@@ -12,10 +12,19 @@ async function avvia() {
 	const parametri = new URLSearchParams(window.location.search);
 	const id = parametri.get('id');
 
-	const recensioni = await caricaTutte();
-	const recensione = recensioni.find((r) => r.id === id);
-
 	const contenitore = document.querySelector('#dettaglio');
+
+	let recensioni;
+
+	try {
+		recensioni = await caricaTutte();
+	} catch (errore) {
+		contenitore.innerHTML = `<p class="errore">${escapeHtml(
+			errore.message
+		)}</p>`;
+		return;
+	}
+	const recensione = recensioni.find((r) => r.id === id);
 
 	if (!recensione) {
 		contenitore.innerHTML = '<p>Recensione non trovata.</p>';
