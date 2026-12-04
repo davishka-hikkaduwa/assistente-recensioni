@@ -76,7 +76,6 @@ localStorage.removeItem('risposteInviate');
 
 ## Roadmap
 
--   [ ] Pubblicazione con GitHub Pages
 -   [ ] Migrazione a **React + Vite**
 -   [ ] API REST vera (json-server, poi backend Node.js / Express)
 -   [ ] Bozze di risposta generate con l'AI, nella lingua dell'ospite
