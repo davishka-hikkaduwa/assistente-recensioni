@@ -47,12 +47,13 @@ function normalizzaBooking(r) {
 // ===== Funzione pubblica: l'unica usata dalle pagine =====
 
 export async function caricaTutte() {
-	const airbnb = (await caricaRecensioni('data/airbnb.json')).map(
-		normalizzaAirbnb
-	);
-	const booking = (await caricaRecensioni('data/booking.json')).map(
-		normalizzaBooking
-	);
+	const [datiAirbnb, datiBooking] = await Promise.all([
+		caricaRecensioni('data/airbnb.json'),
+		caricaRecensioni('data/booking.json'),
+	]);
+
+	const airbnb = datiAirbnb.map(normalizzaAirbnb);
+	const booking = datiBooking.map(normalizzaBooking);
 
 	const inviate = leggiInviate();
 	const tutte = [...airbnb, ...booking];
